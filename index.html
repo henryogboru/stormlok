@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
-<meta name="description" content="StormLok protects your solar investment from lightning damage. Real-time storm tracking, live lightning detection, and a loud alarm that tells you when to disconnect.">
+<meta name="description" content="StormLok protects your solar investment from lightning damage. Storm risk tracking, recent lightning strike alerts, and a loud alarm that tells you when to disconnect.">
 <meta property="og:title" content="StormLok — Solar Lightning Protection">
 <meta property="og:description" content="Your solar system's first line of defence.">
 <title>StormLok — Solar Protection · Your System's First Line of Defence</title>
@@ -234,44 +234,54 @@ h1.hero-title {
 .level-score { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
 .level-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
 
-.video-wrap { max-width: 780px; margin: 0 auto 40px; }
-.video-frame {
-    position: relative; width: 100%; aspect-ratio: 16 / 9;
-    background: #000; border-radius: 20px; overflow: hidden;
-    border: 2px solid var(--line);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(79, 124, 255, 0.15);
-    transition: transform 0.2s, border-color 0.2s;
-    text-decoration: none; display: block;
-}
-.video-frame:hover { transform: translateY(-3px); border-color: var(--accent); }
-.video-frame iframe {
-    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-}
-.video-placeholder {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
+.alarm-preview { max-width: 780px; margin: 0 auto 40px; text-align: center; }
+.alarm-preview-title { font-size: clamp(22px, 3vw, 28px); font-weight: 900; margin-bottom: 18px; color: var(--txt); }
+.phone-mockup { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.phone-screen {
+    position: relative; width: 240px; height: 420px;
+    border-radius: 28px; border: 2px solid var(--line);
+    overflow: hidden; background: var(--field);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 60px rgba(79,124,255,.12);
+    padding: 20px 16px; display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    gap: 10px;
-    background:
-        radial-gradient(ellipse 500px 300px at 50% 50%, rgba(79, 124, 255, 0.15), transparent 70%),
-        linear-gradient(135deg, #0f1428, #151a2e);
-    text-align: center; padding: 24px;
 }
-.video-play-icon {
-    width: 76px; height: 76px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: white; font-size: 26px; display: grid; place-items: center;
-    box-shadow: 0 12px 36px rgba(79, 124, 255, 0.5);
-    padding-left: 6px; margin-bottom: 8px;
-    animation: pulsePlay 2.4s ease-in-out infinite;
+.radar-screen { background: radial-gradient(circle at 50% 45%, rgba(37,208,122,.08), transparent 60%), var(--field); }
+.screen-label { position: absolute; top: 16px; left: 16px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.radar {
+    position: relative; width: 170px; height: 170px;
+    border-radius: 50%; border: 1px solid rgba(37,208,122,.35);
+    background: radial-gradient(circle, rgba(37,208,122,.08), transparent 70%);
 }
-@keyframes pulsePlay {
-    0%, 100% { transform: scale(1); box-shadow: 0 12px 36px rgba(79, 124, 255, 0.5); }
-    50% { transform: scale(1.06); box-shadow: 0 16px 48px rgba(79, 124, 255, 0.7); }
+.radar-ring { position: absolute; border: 1px solid rgba(37,208,122,.25); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.r1 { width: 56px; height: 56px; }
+.r2 { width: 112px; height: 112px; }
+.r3 { width: 168px; height: 168px; }
+.radar-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--crit); box-shadow: 0 0 12px var(--crit); }
+.d1 { top: 32%; left: 64%; }
+.d2 { top: 62%; left: 34%; }
+.d3 { top: 48%; left: 52%; }
+.radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(37,208,122,.28), transparent 70deg, transparent 360deg); animation: sweep 4s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.radar-caption { margin-top: 18px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.alarm-screen { background: radial-gradient(circle at 50% 30%, rgba(255,26,60,.35), transparent 65%), #3a0008; border-color: rgba(255,26,60,.55); animation: alarmPulse 1.6s ease-in-out infinite; }
+@keyframes alarmPulse {
+    0%, 100% { box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 50px rgba(255,26,60,.2); }
+    50% { box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 80px rgba(255,26,60,.45); }
 }
-.video-placeholder-title { font-size: 20px; font-weight: 800; color: var(--txt); }
-.video-placeholder-sub {
-    font-size: 13px; color: var(--muted); font-weight: 600; max-width: 340px;
+.alarm-badge { font-size: 10px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #ffb3bd; border: 1px solid rgba(255,179,189,.4); padding: 5px 10px; border-radius: 999px; margin-bottom: 16px; }
+.alarm-title { font-size: 20px; font-weight: 900; color: #fff; line-height: 1.1; text-align: center; margin-bottom: 10px; }
+.alarm-text { font-size: 13px; color: #ffd7dc; text-align: center; line-height: 1.5; margin-bottom: 18px; }
+.alarm-distance { font-size: 12px; font-weight: 800; color: #fff; background: rgba(255,26,60,.35); border: 1px solid rgba(255,26,60,.5); padding: 7px 12px; border-radius: 8px; }
+.alarm-preview-caption { margin-top: 18px; font-size: 12px; color: var(--muted); }
+@media (max-width: 560px) {
+    .phone-screen { width: 200px; height: 360px; }
+    .radar { width: 140px; height: 140px; }
+    .r3 { width: 138px; height: 138px; }
+    .r2 { width: 92px; height: 92px; }
+    .r1 { width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .radar-sweep, .alarm-screen { animation: none; }
 }
 
 .cta-card {
@@ -383,6 +393,14 @@ h1.hero-title {
     font-size: 13px; line-height: 1.6;
 }
 .dl-note strong { color: var(--gold); }
+.api-note {
+    max-width: 640px; margin: 20px auto 0;
+    padding: 14px 18px; border-radius: 12px;
+    background: rgba(79, 124, 255, 0.08);
+    border: 1px solid rgba(79, 124, 255, 0.28);
+    color: var(--txt); font-size: 13.5px;
+    line-height: 1.6; text-align: center;
+}
 
 .demo-points {
     display: grid; grid-template-columns: repeat(3, 1fr);
@@ -483,6 +501,41 @@ h1.hero-title {
 .pricing-footnote {
     text-align: center; font-size: 12.5px; color: var(--muted);
     margin-top: 20px; line-height: 1.5;
+}
+.guarantee {
+    margin-top: 18px; padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(37, 208, 122, 0.08);
+    border: 1px solid rgba(37, 208, 122, 0.28);
+    color: var(--good); font-size: 13px; font-weight: 700;
+    line-height: 1.5; text-align: center;
+}
+.buy-box {
+    margin-top: 24px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px;
+}
+.buy-title {
+    font-size: 13px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 14px;
+}
+.buy-steps {
+    list-style: none; counter-reset: buy;
+    display: grid; gap: 12px; margin: 0; padding: 0;
+}
+.buy-steps li {
+    counter-increment: buy; display: flex; gap: 12px;
+    align-items: flex-start; font-size: 14px;
+    color: var(--txt); line-height: 1.5;
+}
+.buy-steps li::before {
+    content: counter(buy); width: 24px; height: 24px;
+    border-radius: 50%; background: rgba(79, 124, 255, 0.15);
+    border: 1px solid rgba(79, 124, 255, 0.35);
+    color: var(--accent); display: grid; place-items: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+    margin-top: 1px;
 }
 
 .faq-list { max-width: 780px; margin: 0 auto; }
@@ -659,22 +712,22 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
         </svg>
 
         <h1 class="hero-title">Your solar system's<br>first line of defence.</h1>
-        <p class="hero-sub">StormLok watches the sky, tracks live lightning strikes, and rings a real alarm on your phone before a strike can damage your solar investment.</p>
+        <p class="hero-sub">StormLok watches the sky, tracks recent lightning strikes, and rings a real alarm on your phone before a strike can damage your solar investment.</p>
 
         <div class="hero-ctas">
-            <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20get%20unlocking%20keys%20for%20StormLok" class="btn btn-primary" target="_blank" rel="noopener">Get Unlocking Keys &mdash; &#8358;50,000 Launch Price</a>
+            <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20get%20my%20unlocking%20key%20for%20StormLok" class="btn btn-primary" target="_blank" rel="noopener">Get Your Unlocking Key &mdash; &#8358;50,000 (1 Phone)</a>
             <a href="#download" class="btn btn-gold">📥 Download APK</a>
             <a href="/guide.html" class="btn btn-secondary">📖 Read the guide</a>
         </div>
 
         <div class="hero-stats">
             <div class="hero-stat">
-                <div class="hero-stat-num">5 min</div>
-                <div class="hero-stat-label">Check interval</div>
+                <div class="hero-stat-num">15 / 5 min</div>
+                <div class="hero-stat-label">Clear / storm checks</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-num">20 km</div>
-                <div class="hero-stat-label">Strike override</div>
+                <div class="hero-stat-num">40 km</div>
+                <div class="hero-stat-label">Alert radius</div>
             </div>
             <div class="hero-stat">
                 <div class="hero-stat-num">30 min</div>
@@ -728,8 +781,8 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon">&#9889;</div>
-                <div class="feature-title">Live Lightning Detection</div>
-                <div class="feature-desc">Connected to Xweather's global detection network. Every confirmed strike in Africa, reported within seconds.</div>
+                <div class="feature-title">Lightning Detection</div>
+                <div class="feature-desc">Connected to Xweather's global detection network. Every confirmed strike in Africa is reported on every 5-minute check during a storm.</div>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">&#128202;</div>
@@ -769,7 +822,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             <div class="feature-card">
                 <div class="feature-icon">&#128274;</div>
                 <div class="feature-title">Private by Design</div>
-                <div class="feature-desc">Everything lives on your phone. No servers. No accounts. Uninstall and it's gone.</div>
+                <div class="feature-desc">Everything lives on your phone. No StormLok account, no StormLok server. Uninstall and it's gone.</div>
             </div>
         </div>
     </div>
@@ -785,12 +838,12 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             <div class="step">
                 <div class="step-num">1</div>
                 <div class="step-title">Watches the Atmosphere</div>
-                <div class="step-desc">Pulls real-time CAPE, rain, and cloud data from Open-Meteo for your exact solar site.</div>
+                <div class="step-desc">Pulls current CAPE, rain, and cloud data from Open-Meteo for your exact solar site.</div>
             </div>
             <div class="step">
                 <div class="step-num">2</div>
-                <div class="step-title">Tracks Live Strikes</div>
-                <div class="step-desc">Queries Xweather for every confirmed lightning strike within your alert radius in the last 10 minutes.</div>
+                <div class="step-title">Tracks Recent Strikes</div>
+                <div class="step-desc">Queries Xweather for confirmed lightning strikes within your alert radius in the last 10 minutes.</div>
             </div>
             <div class="step">
                 <div class="step-num">3</div>
@@ -800,7 +853,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             <div class="step">
                 <div class="step-num">4</div>
                 <div class="step-title">Rings the Alarm</div>
-                <div class="step-desc">When the risk is high enough, your phone rings. Loud. Repeated. Impossible to miss.</div>
+                <div class="step-desc">When the risk is high enough, your phone rings. Loud. Repeated. Hard to miss.</div>
             </div>
         </div>
 
@@ -823,7 +876,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             <div class="level level-imminent">
                 <div class="level-name">Imminent</div>
                 <div class="level-score">Score 95+</div>
-                <div class="level-desc">Strike within 20 km. Disconnect now.</div>
+                <div class="level-desc">Warning at 20 km, Critical Alarm at 10 km.</div>
             </div>
         </div>
     </div>
@@ -832,27 +885,43 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
 <section id="demo">
     <div class="container">
         <div class="eyebrow" style="text-align: center;">See It In Action</div>
-        <h2 class="section-title" style="text-align: center;">60-second demo.</h2>
-        <p class="section-sub" style="text-align: center; margin-left: auto; margin-right: auto;">Watch StormLok detect a real thunderstorm, sound the alarm, and hold the alert for 30 minutes after the last strike.</p>
+        <h2 class="section-title" style="text-align: center;">See the Alarm in Action.</h2>
+        <p class="section-sub" style="text-align: center; margin-left: auto; margin-right: auto;">A preview of the radar and the red alarm screen you will see when a storm gets close.</p>
 
         <a href="/storyboard.html" class="cta-card">
             <div class="cta-icon">🎬</div>
             <div class="cta-body">
                 <div class="cta-label">Behind the Scenes</div>
                 <div class="cta-title">View the full demo storyboard</div>
-                <div class="cta-desc">7 animated scenes · Setup, Xweather API, alarm test, background lock</div>
+                <div class="cta-desc">7 animated scenes · Setup, API keys, alarm test, background lock</div>
             </div>
             <div class="cta-arrow">→</div>
         </a>
 
-        <div class="video-wrap">
-            <a href="/storyboard.html" class="video-frame" aria-label="View storyboard">
-                <div class="video-placeholder">
-                    <div class="video-play-icon">▶</div>
-                    <div class="video-placeholder-title">Demo Video Coming Soon</div>
-                    <div class="video-placeholder-sub">Tap to preview the storyboard &mdash; the full video is being recorded</div>
+        <div class="alarm-preview">
+            <div class="alarm-preview-title">StormLok Preview</div>
+            <div class="phone-mockup">
+                <div class="phone-screen radar-screen">
+                    <div class="screen-label">Storm Radar</div>
+                    <div class="radar">
+                        <div class="radar-ring r1"></div>
+                        <div class="radar-ring r2"></div>
+                        <div class="radar-ring r3"></div>
+                        <div class="radar-dot d1"></div>
+                        <div class="radar-dot d2"></div>
+                        <div class="radar-dot d3"></div>
+                        <div class="radar-sweep"></div>
+                    </div>
+                    <div class="radar-caption">Strikes near your solar site</div>
                 </div>
-            </a>
+                <div class="phone-screen alarm-screen">
+                    <div class="alarm-badge">Storm Alert</div>
+                    <div class="alarm-title">LIGHTNING<br>DETECTED</div>
+                    <div class="alarm-text">Disconnect your solar system now.</div>
+                    <div class="alarm-distance">Strike 8 km away</div>
+                </div>
+            </div>
+            <div class="alarm-preview-caption">Static preview of the StormLok radar and alarm screen.</div>
         </div>
 
         <div class="demo-points">
@@ -906,8 +975,12 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             </div>
         </div>
 
+        <p class="api-note">
+            Don't worry about the technical setup. We will generate and send your secure weather API keys right after you pay.
+        </p>
+
         <p class="dl-note">
-            ⚠️ <strong>Important:</strong> The app is free to download, but you need a paid unlocking key to activate it. <a href="#pricing" style="color:var(--accent);font-weight:700">Get your unlocking keys →</a>
+            ⚠️ <strong>Important:</strong> The app is free to download, but you need a paid unlocking key to activate it. <a href="#pricing" style="color:var(--accent);font-weight:700">Get your unlocking key →</a>
         </p>
     </div>
 </section>
@@ -980,11 +1053,11 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             </div>
             <div class="setup-item">
                 <div class="setup-item-num">6</div>
-                <div class="setup-item-text">Tap the <strong>gear icon</strong> and paste your Xweather credentials.</div>
+                <div class="setup-item-text">Tap the <strong>gear icon</strong> and paste the secure weather API keys we send you after payment.</div>
             </div>
             <div class="setup-item">
                 <div class="setup-item-num">7</div>
-                <div class="setup-item-text">Set your <strong>alert radius</strong> (30 km recommended for systems without SPD).</div>
+                <div class="setup-item-text">Set your <strong>alert radius</strong> (40 km recommended for systems without SPD).</div>
             </div>
             <div class="setup-item">
                 <div class="setup-item-num">8</div>
@@ -1002,26 +1075,26 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             <div class="cta-arrow">→</div>
         </a>
 
-        <p class="setup-note">The app is now monitoring. It will check every five minutes and ring the alarm when the sky turns dangerous.</p>
+        <p class="setup-note">The app is now monitoring. Checks every 15 minutes on clear days, and every 5 minutes when storms are building. When the sky turns dangerous, the alarm rings.</p>
     </div>
 </section>
 
 <section id="pricing">
     <div class="container">
         <div class="eyebrow" style="text-align: center;">Pricing</div>
-        <h2 class="section-title" style="text-align: center;">Unlocking keys. One payment. Lifetime protection.</h2>
+        <h2 class="section-title" style="text-align: center;">One unlocking key. One payment. Lifetime protection.</h2>
         <p class="section-sub" style="text-align: center; margin-left: auto; margin-right: auto;">The app is free to download. Your unlocking key removes all limits and activates full protection forever.</p>
 
         <div class="pricing-wrap">
             <div class="pricing-card">
                 <div class="pricing-badge">Unlocking Key</div>
-                <div class="pricing-price">50,000 Launch Price</div>
-                <div class="pricing-label">One-time payment &middot; Nigerian Naira</div>
+                <div class="pricing-price">50,000</div>
+                <div class="pricing-label">One-Time Payment: &#8358;50,000 (1 License Key = 1 Phone)</div>
 
                 <ul class="pricing-features">
-                    <li>Permanent unlocking key for your device</li>
-                    <li>Real-time CAPE and weather monitoring</li>
-                    <li>Live lightning strike tracking</li>
+                    <li>Permanent unlocking key for one phone</li>
+                    <li>Frequent CAPE and weather monitoring</li>
+                    <li>Lightning strike tracking (last 10 minutes)</li>
                     <li>Loud alarm that works when phone is locked</li>
                     <li>30-minute safety hold after last strike</li>
                     <li>Fixed site location (saves battery)</li>
@@ -1029,11 +1102,22 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
                     <li>Free updates for the life of your phone</li>
                 </ul>
 
-                <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20get%20unlocking%20keys%20for%20StormLok" class="btn btn-primary pricing-cta" target="_blank" rel="noopener">Get Unlocking Keys</a>
+                <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20get%20my%20unlocking%20key%20for%20StormLok" class="btn btn-primary pricing-cta" target="_blank" rel="noopener">Get Your Unlocking Key</a>
+
+                <div class="guarantee">7-day money-back guarantee if the app doesn't work on your device.</div>
 
                 <div class="pricing-footnote">
                     Download the app free from the <a href="#download" style="color:var(--accent);font-weight:700">Download section</a>. Or ask your solar installer to bundle StormLok with your next installation.
                 </div>
+            </div>
+
+            <div class="buy-box">
+                <div class="buy-title">How to Buy</div>
+                <ol class="buy-steps">
+                    <li>Pay via Bank Transfer.</li>
+                    <li>Receive your License Key and Weather API Key via WhatsApp within 30 minutes.</li>
+                    <li>Open the app, paste both keys, and you're protected.</li>
+                </ol>
             </div>
         </div>
     </div>
@@ -1050,8 +1134,8 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
                 <div class="faq-a"><div class="faq-a-inner">You need internet for the app to fetch weather and lightning data. The alert system and the alarm work entirely on your phone, but the weather data comes from online sources. If you lose internet during a storm, the app keeps showing the last reading.</div></div>
             </div>
             <div class="faq-item">
-                <div class="faq-q">What happens if my Xweather key stops working?</div>
-                <div class="faq-a"><div class="faq-a-inner">Contact your installer or the developer. The key can be reset in a few minutes and re-entered. Your app settings and history are preserved.</div></div>
+                <div class="faq-q">What happens if my weather API key stops working?</div>
+                <div class="faq-a"><div class="faq-a-inner">Contact us on WhatsApp and we'll send you a replacement key within 30 minutes.</div></div>
             </div>
             <div class="faq-item">
                 <div class="faq-q">Will the alarm wake me up at night?</div>
@@ -1067,11 +1151,11 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             </div>
             <div class="faq-item">
                 <div class="faq-q">Can I use it on multiple phones?</div>
-                <div class="faq-a"><div class="faq-a-inner">Yes. Install StormLok on any phone the app is licensed for. Each phone gets its own Xweather account so nothing is shared.</div></div>
+                <div class="faq-a"><div class="faq-a-inner">1 License Key = 1 Phone. If you have multiple phones or a larger system, contact us on WhatsApp for a multi-phone arrangement.</div></div>
             </div>
             <div class="faq-item">
                 <div class="faq-q">What if I change phones?</div>
-                <div class="faq-a"><div class="faq-a-inner">Your installer or the developer can help you move StormLok to your new phone. Your Xweather key stays valid &mdash; you just re-enter it.</div></div>
+                <div class="faq-a"><div class="faq-a-inner">Contact us on WhatsApp and we'll help you move the license to your new phone.</div></div>
             </div>
             <div class="faq-item">
                 <div class="faq-q">Does StormLok work if my phone is on silent?</div>
@@ -1083,7 +1167,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             </div>
             <div class="faq-item">
                 <div class="faq-q">Where is my data stored?</div>
-                <div class="faq-a"><div class="faq-a-inner">Everything lives on your phone. Location, Xweather key, readings, and event history are all stored locally. Nothing is uploaded to any server operated by StormLok or the developer.</div></div>
+                <div class="faq-a"><div class="faq-a-inner">Everything lives on your phone. Your license key, weather API key, readings, and event history are stored locally. Your location is sent only to Xweather and Open-Meteo to fetch weather and lightning data. Nothing is uploaded to any StormLok server.</div></div>
             </div>
         </div>
     </div>
