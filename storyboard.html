@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
-<title>StormLok — Screenshot Storyboard</title>
+<title>StormLok — Demo Storyboard</title>
+<meta name="description" content="StormLok demo storyboard: 7 frames showing license activation, weather API setup, fixed-site monitoring, alarm test, and background protection.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23121a38'/%3E%3Cpath d='M108 152 L404 152 L404 260 C404 340 340 400 256 448 C172 400 108 340 108 260 Z' fill='white'/%3E%3Cpath d='M310 130 L180 290 L244 290 L200 402 L330 244 L270 244 Z' fill='%23ffb84d'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -166,26 +167,6 @@
   .field .caret{color:var(--accent);animation:blink 1s infinite}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
   .lbl{font-size:6px;text-transform:uppercase;color:var(--muted);font-weight:800;letter-spacing:.6px;margin-bottom:3px;display:block}
-
-  .browser{
-    background:#1a1f2e;border-radius:8px;padding:6px;margin-bottom:9px;
-    border:1px solid #2f3550;
-  }
-  .browser .url-bar{
-    background:#0f1428;border-radius:5px;padding:4px 7px;
-    font-size:6.5px;color:var(--muted);margin-bottom:7px;
-    display:flex;align-items:center;gap:5px;font-family:monospace;
-  }
-  .browser .url-bar::before{content:'🔒';font-size:7px;}
-  .browser .page{background:#fff;border-radius:5px;padding:9px 8px;color:#111;}
-  .browser .xw-logo{font-size:9px;font-weight:900;color:#0d6efd;margin-bottom:3px;letter-spacing:-.3px;}
-  .browser .xw-tag{font-size:6px;color:#555;margin-bottom:7px;line-height:1.4;}
-  .browser .xw-btn{
-    display:inline-block;background:#0d6efd;color:#fff;
-    font-size:6.5px;font-weight:800;padding:4px 10px;border-radius:4px;
-    letter-spacing:.3px;
-  }
-  .browser .xw-link{font-size:6px;color:#0d6efd;text-decoration:underline;margin-top:5px;}
 
   .cred-card{
     background:#0f1428;border:1px solid rgba(37,208,122,.35);
@@ -364,7 +345,7 @@
   <span class="back-tag">🎬 Behind the scenes</span>
 </div>
 
-<h1>StormLok — Demo Screenshot Storyboard</h1>
+<h1>StormLok — Demo Storyboard</h1>
 <p class="sub">7 frames · Swipe each frame to see the next one</p>
 <p class="swipe-hint">→ Swipe to advance</p>
 
@@ -397,7 +378,7 @@
             <h3>🔑 Unlock StormLok</h3>
             <p>Enter the license key you received when you purchased StormLok.</p>
             <span class="lbl">License Key</span>
-            <div class="field gold">STLK-XXXX-XXXXX<span class="caret">|</span></div>
+            <div class="field gold">STLK-XXXXXXXXXX-XXXXXX<span class="caret">|</span></div>
             <div style="font-size:7px;color:var(--good);margin-top:5px;font-weight:800">✅ Activated successfully.</div>
             <div class="btn" style="margin-top:8px">Activate</div>
           </div>
@@ -406,9 +387,9 @@
       <div class="caption">
         <span class="tag">Scene 1 · 0:00–0:45</span>
         <h3>Install &amp; Unlock with STLK- key</h3>
-        <p>App opens for the first time. Viewer taps the gold Unlock button, sees the licence modal, types their key, and gets the green success confirmation.</p>
+        <p>App opens for the first time. Viewer taps the gold Unlock button, sees the license modal, types their key, and gets the green success confirmation.</p>
         <div class="narration">
-          "StormLok is a paid app with a one-time licence. Tap the gold <b>Unlock</b> button. Your key looks like <b>STLK-JACDON-XXXXXX</b> — type it in and tap <b>Activate</b>. Green means you're in."
+          "StormLok is a paid app with a one-time license. Tap the gold <b>Unlock</b> button. Your key starts with <b>STLK-</b> and ends with a 6-digit code. Type it in and tap <b>Activate</b>. Green means you're in."
         </div>
       </div>
     </div>
@@ -471,18 +452,14 @@
           <p class="app-title">StormLok</p>
           <p class="app-sub">API Keys &amp; Settings</p>
 
-          <div class="browser">
-            <div class="url-bar">signup.xweather.com</div>
-            <div class="page">
-              <div class="xw-logo">Xweather</div>
-              <div class="xw-tag">Real-time lightning data · Free tier available</div>
-              <div class="xw-btn">Create free account →</div>
-              <div class="xw-link">Then: Dashboard → Apps → Create App</div>
-            </div>
+          <div class="dialog" style="border-color:rgba(37,208,122,.45)">
+            <h4>WhatsApp · StormLok Support</h4>
+            <p>Payment received ✅<br>Your Weather API keys are ready. Client ID: <b>a1b2c3d4e5</b> · Client Secret: <b>••••••••••</b></p>
+            <p style="font-size:6px;color:var(--muted);margin:0">Delivered within 30 minutes of payment.</p>
           </div>
 
           <div class="cred-card">
-            <h4>Your Xweather App</h4>
+            <h4>Your Weather API Keys</h4>
             <div class="cred-row">
               <span class="k">Client ID</span>
               <span class="v">a1b2c3d4e5</span>
@@ -494,23 +471,23 @@
             </div>
           </div>
 
-          <span class="lbl">Xweather Client ID</span>
+          <span class="lbl">Client ID</span>
           <div class="field green">a1b2c3d4e5<span class="caret">|</span></div>
 
-          <span class="lbl">Xweather Client Secret</span>
+          <span class="lbl">Client Secret</span>
           <div class="field green">••••••••••</div>
 
           <div style="font-size:6.8px;color:var(--muted);line-height:1.5;margin-top:5px;padding:6px 7px;background:rgba(37,208,122,.06);border-radius:6px;border-left:2px solid var(--good)">
-            <b style="color:var(--good)">✓ Keys saved.</b> StormLok can now fetch live lightning strikes within your radius.
+            <b style="color:var(--good)">✓ Keys saved.</b> StormLok can now track recent lightning strikes within your radius.
           </div>
         </div>
       </div>
       <div class="caption">
         <span class="tag">Scene 3 · 1:30–2:20</span>
-        <h3>Get your Xweather API keys</h3>
-        <p>Open Settings. Show the 3-step flow visually: (1) sign up at <b>signup.xweather.com</b>, (2) create an app in the dashboard to reveal your <b>Client ID</b> and <b>Client Secret</b>, (3) paste both into StormLok's fields.</p>
+        <h3>Receive your Weather API Keys</h3>
+        <p>After payment, we send the <b>Client ID</b> and <b>Client Secret</b> on WhatsApp. Paste both into StormLok's settings and tap Save.</p>
         <div class="narration">
-          "Before StormLok can see lightning, you need free API keys from Xweather. Open your browser, go to <b>signup dot xweather dot com</b>, create a free account. In your dashboard, create an app. It will give you a <b>Client ID</b> and a <b>Client Secret</b>. Copy both, come back to StormLok, and paste them into these two fields."
+          "You don't need to sign up for anything. After you pay, we send your Weather API keys on WhatsApp within 30 minutes. Copy the Client ID and Client Secret, paste them into these two fields, and tap Save."
         </div>
       </div>
     </div>
@@ -526,12 +503,12 @@
 
           <div class="modal">
             <h3>API Keys &amp; Settings</h3>
-            <p>Xweather gives you real-time lightning strikes.</p>
+            <p>Your weather API keys power lightning strike tracking.</p>
 
-            <span class="lbl">Xweather Client ID</span>
+            <span class="lbl">Client ID</span>
             <div class="field">a1b2c3•••••••</div>
 
-            <span class="lbl">Xweather Client Secret</span>
+            <span class="lbl">Client Secret</span>
             <div class="field">•••••••••••••</div>
 
             <span class="lbl">Alert radius (km)</span>
@@ -612,7 +589,7 @@
         <h3>Dashboard tour + Testing the siren</h3>
         <p>Scroll the dashboard slowly. Point at Status, Live Analysis, sparkline, location, nearest lightning. Then tap <b>Test Alarm</b>.</p>
         <div class="narration">
-          "This is your live dashboard. Green means All Clear. The analysis card tells you what's happening in plain English. The graph shows today's CAPE. And here — tap <b>Test Alarm</b> to hear what a real lightning warning sounds like."
+          "This is your dashboard. Green means All Clear. The analysis card tells you what's happening in plain English. The graph shows today's CAPE. And here — tap <b>Test Alarm</b> to hear what a real lightning warning sounds like."
         </div>
       </div>
     </div>
@@ -636,9 +613,9 @@
       <div class="caption">
         <span class="tag">Scene 6 · 3:50–4:25</span>
         <h3>Siren alarm demo</h3>
-        <p>Full-screen red overlay. Shaking 🚨 icon. Siren plays loudly through the phone speaker. Big white button: <b>I HAVE DISCONNECTED</b>. Auto-stops after 5 seconds (test mode).</p>
+        <p>Red in-app alarm overlay. Shaking 🚨 icon. Siren plays loudly through the phone speaker. Big white button: <b>I HAVE DISCONNECTED</b>. Auto-stops after 5 seconds (test mode).</p>
         <div class="narration">
-          "This is what a real alarm looks like. Full-screen red, loud siren, vibration, and a notification. It keeps ringing until you tap <b>I HAVE DISCONNECTED</b>. In a real event, that's your signal to switch off your panels at the DC isolator."
+          "This is what the alarm looks like while the app is open. Red screen, loud siren, vibration, and a notification. It keeps ringing until you tap <b>I HAVE DISCONNECTED</b>. In a real event, that's your signal to switch off your panels at the DC isolator."
         </div>
       </div>
     </div>
@@ -666,7 +643,7 @@
                 <div class="n-icon"></div>
                 <div class="n-title">StormLok Active</div>
               </div>
-              <div class="n-body">Background monitoring enabled · 4 strikes in 40 km</div>
+              <div class="n-body">Monitoring your solar sites.</div>
             </div>
           </div>
 
@@ -700,7 +677,7 @@
         <h3>Background permission + "StormLok Active"</h3>
         <p>Pull down the notification shade to show <b>"StormLok is watching"</b> and <b>"StormLok Active"</b>. Then open battery optimisation and set the app to <b>Unrestricted</b>.</p>
         <div class="narration">
-          "One last step — pull down your notifications. You'll see <b>StormLok is watching</b>. That means it's locked in. Now go to battery settings and set StormLok to <b>Unrestricted</b>. This stops Android from killing it in the background. Now you're fully protected."
+          "One last step — pull down your notifications. You'll see <b>StormLok is watching</b> and <b>StormLok Active</b>. That means it's locked in. Now go to battery settings and set StormLok to <b>Unrestricted</b>. This stops Android from killing it in the background. Now you're fully protected."
         </div>
       </div>
     </div>
