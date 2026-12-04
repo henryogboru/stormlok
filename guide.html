@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e1a">
 <title>StormLok — Get Started Guide</title>
+<meta name="description" content="StormLok setup guide: install the app, activate your license, add your weather API keys, set your alert radius, and respond to lightning alarms.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23121a38'/%3E%3Cpath d='M108 152 L404 152 L404 260 C404 340 340 400 256 448 C172 400 108 340 108 260 Z' fill='white'/%3E%3Cpath d='M310 130 L180 290 L244 290 L200 402 L330 244 L270 244 Z' fill='%23ffb84d'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -400,7 +401,7 @@ body {
     <div class="hero-badge">Get Started Guide</div>
     <h1>Lock It Before Lightning Hits</h1>
     <p>Everything you need to set up StormLok, read the alerts, and protect your solar system from the next storm.</p>
-    <div class="hero-sub">📱 Android 8+ · 5-minute setup · Works offline once configured</div>
+    <div class="hero-sub">📱 Android 8+ · 5-minute setup · Internet needed for weather updates</div>
 </section>
 
 <div class="wrap">
@@ -413,7 +414,7 @@ body {
             <li><a href="#s3"><span class="toc-num">3</span> First Time Start</a></li>
             <li><a href="#s4"><span class="toc-num">4</span> GPS or Fixed Site</a></li>
             <li><a href="#s5"><span class="toc-num">5</span> Set Alert Radius</a></li>
-            <li><a href="#s6"><span class="toc-num">6</span> API Keys</a></li>
+            <li><a href="#s6"><span class="toc-num">6</span> Weather API Keys</a></li>
             <li><a href="#s7"><span class="toc-num">7</span> Daily Use</a></li>
             <li><a href="#s8"><span class="toc-num">8</span> Keep It Running</a></li>
             <li><a href="#s9"><span class="toc-num">9</span> When Alarm Rings</a></li>
@@ -434,13 +435,14 @@ body {
                 <li><strong>Android phone</strong> (Android 8 or newer)</li>
                 <li><strong>GPS turned ON</strong></li>
                 <li><strong>Internet data</strong> — about 2 MB per day</li>
-                <li><strong>Your StormLok License Key</strong> — format <code>STLK-XXXX-XXXXXX</code></li>
+                <li><strong>Your StormLok License Key</strong> — starts with <code>STLK-</code> and ends with a 6-digit code</li>
+                <li><strong>Your Weather API Key</strong> — sent with your license after payment (Client ID + Client Secret)</li>
             </ul>
             <div class="callout info">
-                <div class="callout-icon">📧</div>
+                <div class="callout-icon">💬</div>
                 <div class="callout-body">
                     <strong>No key yet?</strong>
-                    <p>Email <a href="mailto:stormlok.ng@gmail.com" style="color:var(--accent)">stormlok.ng@gmail.com</a> or message us on WhatsApp to get one.</p>
+                    <p>StormLok is &#8358;50,000 one-time for one phone, with a 7-day money-back guarantee. Pay via Paystack or bank transfer, then <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20get%20my%20unlocking%20key%20for%20StormLok" target="_blank" rel="noopener" style="color:var(--accent)">message us on WhatsApp</a>. We'll send your License Key and Weather API Key within 30 minutes.</p>
                 </div>
             </div>
         </div>
@@ -459,7 +461,7 @@ body {
             <ul class="steps">
                 <li>Install the <strong>StormLok APK</strong> on your Android phone.</li>
                 <li>Open the app and tap <strong>🔑 Unlock StormLok</strong>.</li>
-                <li>Enter the key exactly as sent — for example <code>STLK-ABCD-123456</code>.</li>
+                <li>Enter the key exactly as sent. It starts with <code>STLK-</code> and ends with a 6-digit code.</li>
                 <li>Tap <strong>Activate</strong>.</li>
                 <li>The button turns to <strong style="color:var(--good)">✅ Licensed</strong> (green) — you're active.</li>
             </ul>
@@ -467,8 +469,8 @@ body {
             <div class="callout gold">
                 <div class="callout-icon">⚠️</div>
                 <div class="callout-body">
-                    <strong>One license = one phone</strong>
-                    <p>Your key locks to your device ID (UUID). If you change phones or do a factory reset, re-enter the key. If you see <em>"License mismatch"</em>, clear the app data and re-enter your key.</p>
+                    <strong>1 License Key = 1 Phone</strong>
+                    <p>The app stores your key against this phone. If you change phones or reset your device, <a href="https://wa.me/2347038592640?text=Hi%2C%20I%20need%20help%20moving%20my%20StormLok%20license" target="_blank" rel="noopener" style="color:var(--accent)">contact us on WhatsApp</a> and we'll help you move the license. If you see <em>"License mismatch"</em>, clear the app data and re-enter your key.</p>
                 </div>
             </div>
         </div>
@@ -487,7 +489,7 @@ body {
                 <li>Tap <strong>Start Protection</strong>.</li>
                 <li>Allow location: choose <strong>"Allow all the time"</strong> and <strong>"Use precise location"</strong>.</li>
                 <li>Wait about 30 seconds — the app shows your location, for example: <strong>"6.1985°, 6.7337° (Asaba)"</strong>.</li>
-                <li>StormLok fetches CAPE, Rain, Weather Code, and Live Strikes.</li>
+                <li>StormLok fetches CAPE, rain, weather code, and recent lightning strikes.</li>
                 <li>Status shows <strong style="color:var(--good)">ALL CLEAR</strong> or <strong style="color:var(--watch)">STORM RISK BUILDING</strong>.</li>
             </ul>
 
@@ -554,10 +556,10 @@ body {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><td>10 km</td><td>Immediate danger only</td></tr>
-                    <tr><td>20 km</td><td>Critical alerts only</td></tr>
-                    <tr><td>40 km</td><td><strong style="color:var(--good)">Recommended</strong> — gives about 1 hour to disconnect</td></tr>
-                    <tr><td>50 km</td><td>Early warning — many alerts in rainy season</td></tr>
+                    <tr><td>10 km</td><td>Only very close strikes</td></tr>
+                    <tr><td>20 km</td><td>Close strikes only</td></tr>
+                    <tr><td>40 km</td><td><strong style="color:var(--good)">Recommended</strong> — best balance of warning time and alerts</td></tr>
+                    <tr><td>50 km</td><td>Earliest warning — more alerts in rainy season</td></tr>
                 </tbody>
             </table>
 
@@ -565,27 +567,22 @@ body {
                 <div class="callout-icon">🌧️</div>
                 <div class="callout-body">
                     <strong>Regional guidance</strong>
-                    <p>Delta / Rivers / Anambra rainy season — use <strong>30–40 km</strong>.<br>Abuja / Lagos dry season — <strong>50 km</strong> is fine.</p>
+                    <p>Delta / Rivers / Anambra rainy season — use <strong>40 km</strong>.<br>Abuja / Lagos dry season — <strong>50 km</strong> if you want earlier warning.</p>
                 </div>
             </div>
 
             <div style="margin-top:18px">
-                <div class="toc-title" style="margin-bottom:10px">What each radius triggers</div>
+                <div class="toc-title" style="margin-bottom:10px">What a nearby strike means</div>
                 <div class="levels">
-                    <div class="level clear">
-                        <div class="level-name">Watch</div>
-                        <div class="level-score">50 km +</div>
-                        <div class="level-desc">No siren — quiet heads-up only.</div>
-                    </div>
                     <div class="level warn">
-                        <div class="level-name">Warn</div>
-                        <div class="level-score">30–40 km</div>
-                        <div class="level-desc">Soft alarm — prepare to disconnect.</div>
+                        <div class="level-name">Warning</div>
+                        <div class="level-score">Strike within 20 km</div>
+                        <div class="level-desc">Prepare to disconnect. The app raises the alert.</div>
                     </div>
                     <div class="level crit">
-                        <div class="level-name">Critical</div>
-                        <div class="level-score">10–20 km</div>
-                        <div class="level-desc">Full siren + vibration + wake lock — <strong>DISCONNECT NOW</strong>.</div>
+                        <div class="level-name">Critical Alarm</div>
+                        <div class="level-score">Strike within 10 km</div>
+                        <div class="level-desc">Full siren + vibration — <strong>DISCONNECT NOW</strong>.</div>
                     </div>
                 </div>
             </div>
@@ -597,18 +594,26 @@ body {
             <div class="section-num">6</div>
             <div>
                 <div class="section-icon">🔌</div>
-                <h2 class="section-title">API keys — optional but recommended</h2>
+                <h2 class="section-title">Weather API keys — sent after payment</h2>
             </div>
         </div>
         <div class="card">
-            <p><strong>Without keys:</strong> StormLok uses weather forecast data (CAPE + storm codes 95/96/99). Still useful, but not live lightning.</p>
-            <p><strong>With Xweather keys:</strong> real live strikes — <em>"Nearest: 8.2 km away"</em>.</p>
+            <p><strong>Your keys:</strong> After payment, we send your License Key and Weather API Key on WhatsApp within 30 minutes. The Weather API Key includes a Client ID and Client Secret for lightning strike tracking.</p>
+            <p><strong>How to add it:</strong> Open StormLok → tap <strong>API Keys &amp; Settings</strong> → paste the Client ID and Client Secret → Save.</p>
 
             <div class="callout good" style="margin-top:14px">
-                <div class="callout-icon">🎁</div>
+                <div class="callout-icon">✅</div>
                 <div class="callout-body">
-                    <strong>Free tier: 1000 calls per day</strong>
-                    <p>Sign up at <a href="https://signup.xweather.com" target="_blank" rel="noopener" style="color:var(--good)">signup.xweather.com</a> → create an app → copy your Client ID and Client Secret → paste into StormLok Settings → Save.</p>
+                    <strong>We handle the technical setup</strong>
+                    <p>Don't worry about signing up for a weather service. We generate and send your secure weather API keys after you pay. If a key stops working, message us on WhatsApp and we'll send a replacement within 30 minutes.</p>
+                </div>
+            </div>
+
+            <div class="callout info" style="margin-top:12px">
+                <div class="callout-icon">🌤️</div>
+                <div class="callout-body">
+                    <strong>Without the weather keys</strong>
+                    <p>StormLok still uses forecast data (CAPE and storm codes), but lightning strike tracking needs the Weather API Key (Client ID + Client Secret).</p>
                 </div>
             </div>
         </div>
@@ -627,24 +632,32 @@ body {
 
             <div class="levels">
                 <div class="level clear">
-                    <div class="level-name">Safe</div>
+                    <div class="level-name">All Clear</div>
                     <div class="level-score">Score 0 – 24</div>
                     <div class="level-desc">All clear. Solar can stay connected.</div>
                 </div>
                 <div class="level watch">
-                    <div class="level-name">Watch</div>
+                    <div class="level-name">Building</div>
                     <div class="level-score">Score 25 – 54</div>
                     <div class="level-desc">Energy rising. Be ready.</div>
                 </div>
                 <div class="level warn">
-                    <div class="level-name">Warn</div>
+                    <div class="level-name">Active</div>
                     <div class="level-score">Score 55 – 94</div>
                     <div class="level-desc">Storm active. Prepare to disconnect the DC isolator.</div>
                 </div>
                 <div class="level crit">
-                    <div class="level-name">Critical</div>
+                    <div class="level-name">Imminent</div>
                     <div class="level-score">Score 95 – 210</div>
-                    <div class="level-desc">Imminent. <strong>Disconnect now.</strong></div>
+                    <div class="level-desc">Disconnect now.</div>
+                </div>
+            </div>
+
+            <div class="callout danger" style="margin-top:14px">
+                <div class="callout-icon">⚡</div>
+                <div class="callout-body">
+                    <strong>Strike distance can override the score</strong>
+                    <p>A strike within 20 km raises the alert to Warning. A strike within 10 km forces Critical. This is separate from your chosen alert radius.</p>
                 </div>
             </div>
 
@@ -732,7 +745,7 @@ body {
                 <div class="callout-icon">✅</div>
                 <div class="callout-body">
                     <strong>How to know it's working</strong>
-                    <p>After closing the app, you should see a persistent notification: <em>"StormLok Active — Monitoring"</em>. If it's there, you're protected.</p>
+                    <p>After closing the app, you should see a persistent notification: <em>"StormLok Active — Monitoring your solar sites."</em> If it's there, you're protected.</p>
                 </div>
             </div>
         </div>
@@ -754,7 +767,7 @@ body {
             <ol>
                 <li>Turn <strong>OFF</strong> the DC Isolator / DC Breaker (the switch between your panels and your inverter).</li>
                 <li>Tap <strong>"I HAVE DISCONNECTED"</strong> on your phone — the siren stops.</li>
-                <li>When the status goes back to <strong style="color:var(--good)">ALL CLEAR</strong>, reconnect the DC Isolator.</li>
+                <li>When the status returns to <strong style="color:var(--good)">ALL CLEAR</strong> and the 30-minute safety hold has ended, reconnect the DC Isolator.</li>
             </ol>
         </div>
     </section>
@@ -785,7 +798,7 @@ body {
                 <div class="callout-icon">📦</div>
                 <div class="callout-body">
                     <strong>Bulk installer pack</strong>
-                    <p>Need 10 or more keys for installations? Email <a href="mailto:stormlok.ng@gmail.com" style="color:var(--accent)">stormlok.ng@gmail.com</a>.</p>
+                    <p>Need multiple keys for installations? <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20multi-phone%20StormLok%20arrangement" target="_blank" rel="noopener" style="color:var(--accent)">Message us on WhatsApp</a> for a multi-phone arrangement.</p>
                 </div>
             </div>
         </div>
@@ -803,6 +816,10 @@ body {
             <div class="check-item">
                 <div class="cbox">✓</div>
                 <div class="check-text">Entered key → button shows <strong>✅ Licensed</strong></div>
+            </div>
+            <div class="check-item">
+                <div class="cbox">✓</div>
+                <div class="check-text">Added the <strong>Weather API Key</strong> in API Keys &amp; Settings</div>
             </div>
             <div class="check-item">
                 <div class="cbox">✓</div>
@@ -833,8 +850,9 @@ body {
 
     <div class="contact-card">
         <h3>Still need help?</h3>
-        <p>Reach out — I usually reply within a few hours.</p>
-        <a href="mailto:stormlok.ng@gmail.com" class="contact-btn">📧 stormlok.ng@gmail.com</a>
+        <p>Message us on WhatsApp — we usually reply within a few hours.</p>
+        <a href="https://wa.me/2347038592640?text=Hi%2C%20I%20need%20help%20with%20StormLok" class="contact-btn" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+        <p style="margin:14px 0 0;font-size:13px;">Or email <a href="mailto:stormlok.ng@gmail.com" style="color:var(--accent);font-weight:700">stormlok.ng@gmail.com</a></p>
     </div>
 
 </div>
