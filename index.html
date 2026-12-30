@@ -454,12 +454,20 @@ h1.hero-title {
     margin-left: auto; margin-right: auto;
 }
 
-.pricing-wrap { max-width: 500px; margin: 0 auto; }
+.pricing-wrap { max-width: 1080px; margin: 0 auto; }
+.pricing-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px; align-items: stretch;
+}
 .pricing-card {
     background: linear-gradient(160deg, var(--card2), var(--card));
-    border: 2px solid var(--accent); border-radius: 24px;
-    padding: 44px 32px; text-align: center;
+    border: 1px solid var(--line); border-radius: 24px;
+    padding: 40px 24px; text-align: center;
     position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+}
+.pricing-card.featured {
+    border: 2px solid var(--accent);
     box-shadow: 0 24px 64px rgba(79, 124, 255, 0.2);
 }
 .pricing-card::before {
@@ -472,21 +480,26 @@ h1.hero-title {
     border: 1px solid rgba(255, 184, 77, 0.4);
     color: var(--gold); border-radius: 20px;
     font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
-    text-transform: uppercase; margin-bottom: 20px;
+    text-transform: uppercase; margin: 0 auto 20px;
 }
 .pricing-price {
-    font-size: 68px; font-weight: 900; color: var(--gold);
+    font-size: 56px; font-weight: 900; color: var(--gold);
     line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -2px;
+    white-space: nowrap;
 }
 .pricing-price::before {
-    content: '\20A6'; font-size: 36px;
+    content: '\20A6'; font-size: 30px;
     vertical-align: top; margin-right: 4px;
+}
+.pricing-period {
+    font-size: 14px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0; vertical-align: baseline; margin-left: 4px;
 }
 .pricing-label {
     font-size: 14px; color: var(--muted); font-weight: 600;
     margin-top: 8px; margin-bottom: 30px;
 }
-.pricing-features { list-style: none; text-align: left; margin-bottom: 32px; display: grid; gap: 12px; }
+.pricing-features { list-style: none; text-align: left; margin-bottom: 28px; display: grid; gap: 12px; align-content: start; flex-grow: 1; }
 .pricing-features li {
     display: flex; gap: 12px; align-items: flex-start;
     font-size: 14px; color: var(--txt); line-height: 1.5;
@@ -502,6 +515,7 @@ h1.hero-title {
     text-align: center; font-size: 12.5px; color: var(--muted);
     margin-top: 20px; line-height: 1.5;
 }
+.pricing-card .pricing-footnote { margin-top: 16px; }
 .guarantee {
     margin-top: 18px; padding: 14px 16px;
     border-radius: 12px;
@@ -513,7 +527,7 @@ h1.hero-title {
 .buy-box {
     margin-top: 24px; background: var(--card);
     border: 1px solid var(--line); border-radius: 18px;
-    padding: 24px;
+    padding: 24px; max-width: 760px; margin-left: auto; margin-right: auto;
 }
 .buy-title {
     font-size: 13px; font-weight: 800; letter-spacing: 1.5px;
@@ -610,6 +624,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
     .levels-grid { grid-template-columns: repeat(2, 1fr); }
     .problem-grid { grid-template-columns: 1fr; gap: 32px; }
     .audience-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 720px) {
     .nav-links { display: none; }
@@ -715,7 +730,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
         <p class="hero-sub">StormLok watches the sky, tracks recent lightning strikes, and rings a real alarm on your phone before a strike can damage your solar investment.</p>
 
         <div class="hero-ctas">
-            <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20StormLok%20license%20for%20my%20phone" class="btn btn-primary" target="_blank" rel="noopener">Get Your StormLok License &mdash; &#8358;50,000 (1 Phone)</a>
+            <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20StormLok%20plan%20(weekly%2C%20monthly%2C%20or%20lifetime)%20for%20my%20phone" class="btn btn-primary" target="_blank" rel="noopener">Get StormLok &mdash; Plans from &#8358;1,000/Week</a>
             <a href="#download" class="btn btn-gold">📥 Download APK</a>
             <a href="/guide.html" class="btn btn-secondary">📖 Read the guide</a>
         </div>
@@ -734,8 +749,8 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
                 <div class="hero-stat-label">Safety hold</div>
             </div>
             <div class="hero-stat">
-                <div class="hero-stat-num">&#8358;0</div>
-                <div class="hero-stat-label">Monthly fee</div>
+                <div class="hero-stat-num">&#8358;3,500</div>
+                <div class="hero-stat-label">Monthly plan</div>
             </div>
         </div>
     </div>
@@ -980,7 +995,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
         </p>
 
         <p class="dl-note">
-            ⚠️ <strong>Important:</strong> The app is free to download, but you need a paid STLK2 License Token to activate it. <a href="#pricing" style="color:var(--accent);font-weight:700">Get your license →</a>
+            ⚠️ <strong>Important:</strong> The app is free to download, but you need a paid STLK2 License Token (Weekly, Monthly, or Lifetime) to activate it. <a href="#pricing" style="color:var(--accent);font-weight:700">Choose a plan →</a>
         </p>
     </div>
 </section>
@@ -1003,7 +1018,7 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
                 <div class="audience-icon">&#128295;</div>
                 <div>
                     <div class="audience-title">Solar Installers</div>
-                    <div class="audience-desc">Offer a premium add-on that protects your reputation and reduces after-sales support calls. Earn commission on every install.</div>
+                    <div class="audience-desc">Offer a premium add-on that protects your reputation and reduces after-sales support calls. Earn a 20% (&#8358;10,000) incentive on every referred Lifetime license. Weekly and monthly plans do not earn installer incentive.</div>
                 </div>
             </div>
             <div class="audience-card">
@@ -1041,11 +1056,11 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             </div>
             <div class="setup-item">
                 <div class="setup-item-num">3</div>
-                <div class="setup-item-text">Send that code to us on <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20StormLok%20license%20for%20my%20phone" target="_blank" rel="noopener" style="color:var(--accent)">WhatsApp</a> with your payment. We'll send back your <strong>STLK2 License Token</strong> and Weather API Key.</div>
+                <div class="setup-item-text">Choose <strong>Weekly (&#8358;1,000 / 7 days)</strong>, <strong>Monthly (&#8358;3,500 / 30 days)</strong>, or <strong>Lifetime (&#8358;50,000 one-time)</strong>, pay, then send that code to us on <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20StormLok%20plan%20for%20my%20phone" target="_blank" rel="noopener" style="color:var(--accent)">WhatsApp</a>. We'll send back your <strong>STLK2 License Token</strong> and Weather API Key.</div>
             </div>
             <div class="setup-item">
                 <div class="setup-item-num">4</div>
-                <div class="setup-item-text">Paste the <strong>STLK2 License Token</strong> into <strong>Unlock StormLok</strong> and tap <strong>Activate</strong>. Success shows <strong>Activated: SL-xxxx - Your Name</strong> in green, and the menu button changes to <strong>✅ Licensed</strong>.</div>
+                <div class="setup-item-text">Paste the <strong>STLK2 License Token</strong> into <strong>Unlock StormLok</strong> and tap <strong>Activate</strong>. Success shows <strong>Activated: SL-xxxx - Your Name</strong> in green, and the menu button changes to <strong>✅ Licensed</strong>. Weekly and monthly tokens expire after 7 or 30 days; paste a new token each time you renew.</div>
             </div>
             <div class="setup-item">
                 <div class="setup-item-num">5</div>
@@ -1090,41 +1105,82 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
 <section id="pricing">
     <div class="container">
         <div class="eyebrow" style="text-align: center;">Pricing</div>
-        <h2 class="section-title" style="text-align: center;">One license. One payment. Lifetime protection.</h2>
-        <p class="section-sub" style="text-align: center; margin-left: auto; margin-right: auto;">The app is free to download. Your STLK2 License Token removes all limits and activates full protection for the phone it was issued to.</p>
+        <h2 class="section-title" style="text-align: center;">Choose your StormLok plan.</h2>
+        <p class="section-sub" style="text-align: center; margin-left: auto; margin-right: auto;">Same full protection on every plan. Go weekly, monthly, or lifetime &mdash; each STLK2 License Token works on one phone only. Weekly and monthly tokens expire at the end of the period; the Lifetime token never expires.</p>
 
         <div class="pricing-wrap">
-            <div class="pricing-card">
-                <div class="pricing-badge">StormLok License</div>
-                <div class="pricing-price">50,000</div>
-                <div class="pricing-label">One-Time Payment: &#8358;50,000 (1 License = 1 Phone)</div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-badge">Weekly Plan</div>
+                    <div class="pricing-price">1,000<span class="pricing-period">/week</span></div>
+                    <div class="pricing-label">7 days of protection &middot; 1 token = 1 phone</div>
 
-                <ul class="pricing-features">
-                    <li>Lifetime license token for one phone</li>
-                    <li>Frequent CAPE and weather monitoring</li>
-                    <li>Lightning strike tracking (last 10 minutes)</li>
-                    <li>Loud alarm that works when phone is locked</li>
-                    <li>30-minute safety hold after last strike</li>
-                    <li>Fixed site location (saves battery)</li>
-                    <li>CAPE sparkline and event history</li>
-                    <li>Free updates for the life of your phone</li>
-                </ul>
+                    <ul class="pricing-features">
+                        <li>Full StormLok protection for 7 days</li>
+                        <li>All features: CAPE and weather monitoring, strike tracking, loud lock-screen alarm, 30-minute safety hold, fixed-site mode, event history</li>
+                        <li>Token expires after 7 days &mdash; renew manually with a new token</li>
+                        <li>No installer incentive on weekly plans</li>
+                    </ul>
 
-                <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20StormLok%20license%20for%20my%20phone" class="btn btn-primary pricing-cta" target="_blank" rel="noopener">Get Your StormLok License</a>
+                    <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20StormLok%20Weekly%20plan%20for%20my%20phone" class="btn btn-primary pricing-cta" target="_blank" rel="noopener">Get Weekly Access</a>
 
-                <div class="guarantee">7-day money-back guarantee if the app doesn't work on your device.</div>
+                    <div class="pricing-footnote">
+                        To renew, pay &#8358;1,000 again via transfer or WhatsApp and we will send a new 7-day token.
+                    </div>
+                </div>
 
-                <div class="pricing-footnote">
-                    Download the app free from the <a href="#download" style="color:var(--accent);font-weight:700">Download section</a>. Or ask your solar installer to bundle StormLok with your next installation.
+                <div class="pricing-card">
+                    <div class="pricing-badge">Monthly Plan</div>
+                    <div class="pricing-price">3,500<span class="pricing-period">/month</span></div>
+                    <div class="pricing-label">30 days of protection &middot; 1 token = 1 phone</div>
+
+                    <ul class="pricing-features">
+                        <li>Full StormLok protection for 30 days</li>
+                        <li>All features: CAPE and weather monitoring, strike tracking, loud lock-screen alarm, 30-minute safety hold, fixed-site mode, event history</li>
+                        <li>Token expires after 30 days &mdash; renew manually with a new token</li>
+                        <li>No installer incentive on monthly plans</li>
+                    </ul>
+
+                    <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20StormLok%20Monthly%20plan%20for%20my%20phone" class="btn btn-primary pricing-cta" target="_blank" rel="noopener">Get Monthly Access</a>
+
+                    <div class="pricing-footnote">
+                        To renew, pay &#8358;3,500 again via transfer or WhatsApp and we will send a new 30-day token.
+                    </div>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Best Value &middot; Lifetime</div>
+                    <div class="pricing-price">50,000<span class="pricing-period">/one-time</span></div>
+                    <div class="pricing-label">One-time payment &middot; 1 license = 1 phone</div>
+
+                    <ul class="pricing-features">
+                        <li>Lifetime license token for one phone</li>
+                        <li>Frequent CAPE and weather monitoring</li>
+                        <li>Lightning strike tracking (last 10 minutes)</li>
+                        <li>Loud alarm that works when phone is locked</li>
+                        <li>30-minute safety hold after last strike</li>
+                        <li>Fixed site location (saves battery)</li>
+                        <li>CAPE sparkline and event history</li>
+                        <li>Free updates for the life of your phone</li>
+                        <li>20% (&#8358;10,000) installer incentive on referred Lifetime licenses only</li>
+                    </ul>
+
+                    <a href="https://wa.me/2347038592640?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20StormLok%20Lifetime%20plan%20(%E2%82%A650%2C000%20one-time)%20for%20my%20phone" class="btn btn-primary pricing-cta" target="_blank" rel="noopener">Get Lifetime License</a>
+
+                    <div class="guarantee">7-day money-back guarantee if the app doesn't work on your device.</div>
+
+                    <div class="pricing-footnote">
+                        Download the app free from the <a href="#download" style="color:var(--accent);font-weight:700">Download section</a>. Or ask your solar installer to bundle StormLok with your next installation. Installer incentives apply to Lifetime licenses only.
+                    </div>
                 </div>
             </div>
 
             <div class="buy-box">
-                <div class="buy-title">How to Buy</div>
+                <div class="buy-title">How to Buy or Renew</div>
                 <ol class="buy-steps">
-                    <li><span>Pay via Bank Transfer.</span></li>
-                    <li><span>Install the app, open <strong>Unlock StormLok</strong>, and send us your <strong>Device Activation Code</strong> on WhatsApp.</span></li>
-                    <li><span>Receive your <strong>STLK2 License Token</strong> and <strong>Weather API Key</strong> via WhatsApp within 30 minutes.</span></li>
+                    <li><span>Choose <strong>Weekly (&#8358;1,000 / 7 days)</strong>, <strong>Monthly (&#8358;3,500 / 30 days)</strong>, or <strong>Lifetime (&#8358;50,000 one-time)</strong>. Pay via bank transfer or Paystack.</span></li>
+                    <li><span>Install the app, open <strong>Unlock StormLok</strong>, and send us your <strong>Device Activation Code</strong> on WhatsApp with your chosen plan.</span></li>
+                    <li><span>Receive your <strong>STLK2 License Token</strong> and <strong>Weather API Key</strong> via WhatsApp within 30 minutes. Weekly and monthly tokens expire at the end of the period; redeem a new token each time you renew.</span></li>
                     <li><span>Paste the token into <strong>Unlock StormLok</strong>, tap <strong>Activate</strong>, then add the Weather API Key in <strong>API Keys &amp; Settings</strong>.</span></li>
                 </ol>
             </div>
@@ -1141,6 +1197,18 @@ footer { padding: 48px 20px 32px; border-top: 1px solid var(--line); background:
             <div class="faq-item">
                 <div class="faq-q">How do I activate StormLok after paying?</div>
                 <div class="faq-a"><div class="faq-a-inner">Install the v1.3.0 APK, open the app, and tap <strong>Unlock StormLok</strong>. Send us the <strong>Device Activation Code</strong> shown there on WhatsApp. We'll send back your <strong>STLK2 License Token</strong>; paste it into the app and tap <strong>Activate</strong>. The button changes to <strong>✅ Licensed</strong> once the token is accepted.</div></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">What StormLok plans are available?</div>
+                <div class="faq-a"><div class="faq-a-inner">There are three plans for one phone: <strong>Weekly at &#8358;1,000</strong> (7 days), <strong>Monthly at &#8358;3,500</strong> (30 days), and <strong>Lifetime at &#8358;50,000 one-time</strong> (never expires). Every plan unlocks the same full protection, and each STLK2 License Token works on one phone only.</div></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">How do weekly and monthly renewals work?</div>
+                <div class="faq-a"><div class="faq-a-inner">Weekly and monthly tokens expire at the end of their 7-day or 30-day period. There is no automatic charge: to renew, pay again via bank transfer, Paystack, or WhatsApp and we will send you a new token. Paste the new token into <strong>Unlock StormLok</strong> and tap <strong>Activate</strong> to continue protection. Lifetime never needs renewal.</div></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Do installers earn an incentive on every plan?</div>
+                <div class="faq-a"><div class="faq-a-inner">No. Registered installers earn a <strong>20% (&#8358;10,000) incentive only when a referred client buys the Lifetime plan (&#8358;50,000 one-time)</strong>. Weekly (&#8358;1,000) and Monthly (&#8358;3,500) plans do not earn an installer incentive. Installers still get a free demo copy of StormLok to test and demonstrate to clients; message us on WhatsApp to register.</div></div>
             </div>
             <div class="faq-item">
                 <div class="faq-q">I have an older STLK- key — will it work with v1.3.0?</div>
